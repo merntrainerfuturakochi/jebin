@@ -4,9 +4,7 @@ import { useState } from 'react'
 import { Storecontext } from './Store'
 
 function Formpage() {
-
     let {dispatch,userData} = useContext(Storecontext)
-
   const [item,setItem]=useState({
     name:'',
     age:'',
@@ -14,42 +12,34 @@ function Formpage() {
     disease:''
   })
 
-  const [data,setData]=useState([])
-
-
   function hello(e){
     let {name,value}=e.target
     setItem({...item,[name]:value})
   }
+function addTodata(){
 
-  function addTodata(){
-    console.log("item values",item);
-    setData((hello)=>{
-      let newData = [...hello,item]
-      dispatch(newData)
-      return newData
-    });
-    console.log("**************",data);
-    
-   }
+  if(!item.name || !item.age || !item.mobile || !item.disease){
+    alert("Please fill all fields");
+    return;
+  }
+ 
+  dispatch(item);
 
-  function removeItem(index){
-    console.log(index);
-    const updateData=[
-      ...data.splice(0,index),
-      ...data.splice(index + 1),
-    ];
-    setData(updateData);
+  setItem({
+    name:'',
+    age:'',
+    mobile:'',
+    disease:''
+  });
+}
+  function removeItem(){
+
   }
 
   function editData(){
 
   }
-
   console.log("user data value",userData);
-  
-
-
   return (
     <div className='main'>
       <div className='container'>

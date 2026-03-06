@@ -6,13 +6,18 @@ export let Storecontext = createContext()
 function Store ({children}){
 
     let initialState ={
-        userInfo:JSON.parse(localStorage.getItem("Hospital_Data")) || null
+        userInfo:JSON.parse(localStorage.getItem("Hospital_Data")) || []
     }
+
+
 
 function display(state,action){
     console.log("action values" , action);
-    
-    return{userInfo:action}
+
+
+    return {
+    userInfo: [...state.userInfo, action]
+  }
 
 }
 
